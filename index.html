@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chat Story ❤️</title>
+
+<style>
+
+body{
+margin:0;
+background:#0b141a;
+font-family:Arial, sans-serif;
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+/* CONTAINER */
+
+.container{
+width:100%;
+max-width:420px;
+height:100vh;
+background:#111b21;
+display:flex;
+flex-direction:column;
+}
+
+/* HEADER */
+
+.header{
+background:#202c33;
+padding:15px;
+text-align:center;
+font-size:18px;
+font-weight:bold;
+}
+
+/* TIME BAR */
+
+.timebar{
+text-align:center;
+padding:5px;
+font-size:14px;
+color:#aaa;
+}
+
+/* CHAT */
+
+.chat{
+flex:1;
+padding:10px;
+overflow-y:auto;
+}
+
+/* MESSAGE */
+
+.msg{
+max-width:75%;
+padding:10px;
+margin:6px 0;
+border-radius:10px;
+font-size:14px;
+position:relative;
+animation:fade 0.4s ease;
+}
+
+.sent{
+background:#005c4b;
+margin-left:auto;
+}
+
+.received{
+background:#202c33;
+}
+
+/* TICKS */
+
+.tick{
+font-size:11px;
+position:absolute;
+bottom:4px;
+right:8px;
+color:#aaa;
+}
+
+/* TYPING */
+
+.typing{
+font-size:13px;
+color:#aaa;
+margin:5px;
+}
+
+/* ANIM */
+
+@keyframes fade{
+from{opacity:0;transform:translateY(10px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">Gunjan ❤️</div>
+<div class="timebar" id="time">12:00 AM</div>
+<div class="chat" id="chat"></div>
+
+</div>
+
+<script>
+
+let chat = document.getElementById("chat");
+let timeEl = document.getElementById("time");
+
+let minutes = 0;
+
+/* ADD MESSAGE */
+
+function addMsg(text, type, ticks="✓"){
+let div = document.createElement("div");
+div.className = "msg " + type;
+div.innerHTML = text + "<span class='tick'>"+ticks+"</span>";
+chat.appendChild(div);
+chat.scrollTop = chat.scrollHeight;
+return div;
+}
+
+/* TYPING */
+
+function showTyping(){
+let t = document.createElement("div");
+t.className = "typing";
+t.id="typing";
+t.innerHTML="typing...";
+chat.appendChild(t);
+chat.scrollTop = chat.scrollHeight;
+}
+
+function removeTyping(){
+let t = document.getElementById("typing");
+if(t) t.remove();
+}
+
+/* TIME FLOW (12 → 1 FAST) */
+
+let interval = setInterval(()=>{
+
+minutes++;
+timeEl.innerHTML = "12:" + String(minutes).padStart(2,"0") + " AM";
+
+if(minutes===60){
+clearInterval(interval);
+timeEl.innerHTML="1:00 AM";
+
+/* YOUR MESSAGES */
+
+setTimeout(()=> addMsg("Hey... waiting for your wish ❤️","sent","✓✓"),500);
+setTimeout(()=> addMsg("Still waiting...","sent","✓✓"),2000);
+setTimeout(()=> addMsg("Just wanted your message first...","sent","✓✓"),3500);
+setTimeout(()=> addMsg("Maybe I expected too much...","sent","✓✓"),5000);
+
+/* MORNING */
+
+setTimeout(morning,7000);
+
+}
+
+},80);
+
+
+/* MORNING 9 AM */
+
+function morning(){
+
+timeEl.innerHTML="9:00 AM";
+
+/* TYPING EFFECT */
+
+showTyping();
+
+setTimeout(()=>{
+removeTyping();
+addMsg("Hey... I'm really sorry 😔","received","");
+},2000);
+
+setTimeout(()=>{
+addMsg("Happy Birthday ❤️","received","");
+},2500);
+
+setTimeout(()=>{
+removeTyping();
+addMsg("I slept because of so tried..","received","");
+},3000);
+
+/* YOUR REPLY */
+
+setTimeout(()=>{
+addMsg("I expectation is destroyed","sent","✓✓");
+},5500);
+
+setTimeout(()=>{
+addMsg("Fine now understand all those things.. don't expect anything... 🤍","sent","✓✓");
+},7500);
+
+}
+
+</script>
+
+</body>
+</html>
